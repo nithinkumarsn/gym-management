@@ -1,0 +1,50 @@
+{
+    "name": "emergent/gym-management-backend",
+    "type": "project",
+    "description": "Multi-gym, multi-branch Gym Management System API (Laravel 11).",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0",
+        "laravel/sanctum": "^4.0",
+        "laravel/horizon": "^5.21",
+        "laravel/tinker": "^2.9",
+        "spatie/laravel-permission": "^6.4",
+        "spatie/laravel-query-builder": "^5.7",
+        "spatie/laravel-activitylog": "^4.8",
+        "tymon/jwt-auth": "^2.1",
+        "barryvdh/laravel-dompdf": "^2.2",
+        "maatwebsite/excel": "^3.1",
+        "predis/predis": "^2.2",
+        "guzzlehttp/guzzle": "^7.8"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pint": "^1.13",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.0",
+        "pestphp/pest": "^2.34",
+        "pestphp/pest-plugin-laravel": "^2.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "test": "./vendor/bin/pest"
+    },
+    "config": { "optimize-autoloader": true, "preferred-install": "dist", "sort-packages": true },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
