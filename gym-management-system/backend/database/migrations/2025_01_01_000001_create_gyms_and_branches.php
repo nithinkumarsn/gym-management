@@ -10,7 +10,7 @@ return new class extends Migration {
             $t->id();
             $t->string('name', 150);
             $t->string('slug', 160)->unique();
-            $t->foreignId('owner_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $t->unsignedBigInteger('owner_user_id')->nullable();
             $t->string('logo_path')->nullable();
             $t->string('timezone', 64)->default('UTC');
             $t->string('currency', 3)->default('INR');
@@ -32,7 +32,7 @@ return new class extends Migration {
             $t->string('pincode', 20)->nullable();
             $t->string('phone', 30)->nullable();
             $t->string('email', 180)->nullable();
-            $t->foreignId('manager_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $t->unsignedBigInteger('manager_user_id')->nullable();
             $t->time('opening_time')->nullable();
             $t->time('closing_time')->nullable();
             $t->enum('status', ['active', 'inactive'])->default('active');

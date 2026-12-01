@@ -14,6 +14,24 @@ class AttendanceController extends Controller
 {
     public function __construct(private readonly AttendanceService $svc) {}
 
+    public function store(Request $r)
+    {
+        $data = $r->validate(['member_id' => 'required|exists:members,id', 'source' => 'nullable|in:manual,biometric,qr,mobile']);
+        $member = Member::findOrFail($data['member_id']);
+        return new AttendanceResource($this->svc->checkIn($member, $data['source'] ?? 'manual'));
+    }
+
+    public function show(Attendance $attendance)
+    {
+        return new AttendanceResource($attendance->load('member'));
+    }
+
+    public function destroy(Attendance $attendance)
+    {
+        $attendance->delete();
+        return response()->json(['success' => true]);
+    }
+
     public function index(Request $r)
     {
         $items = QueryBuilder::for(Attendance::class)

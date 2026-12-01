@@ -2,7 +2,6 @@
 
 namespace App\Jobs;
 
-use App\Events\MembershipExpiringSoon;
 use App\Models\Membership;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
